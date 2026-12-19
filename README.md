@@ -1,4 +1,5 @@
 # frontend-training
+ roaa/b1-1-readme-structure
 
 مستودع تدريبي مشترك لفريق الواجهة الأمامية (مشروع منصة التبرعات) لتطبيق أسلوب العمل التعاوني باستخدام **GitHub Flow** ورسائل **Conventional Commits**.
 
@@ -27,3 +28,7 @@ frontend-training/
    * `docs:` لتعديل أو إضافة التوثيق.
    * `chore:` لأعمال الصيانة والإعدادات العامة.
 4. **طلبات الدمج (Pull Requests)**: لا يتم الدمج في `main` إلا بعد مراجعة وموافقة مراجع واحد على الأقل.
+## Team Members
+- **Roaa** (`roaa/`)
+- **Khadija** (`khadija/`)
+-  main
