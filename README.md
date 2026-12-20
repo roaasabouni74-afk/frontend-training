@@ -35,3 +35,8 @@ frontend-training/
 - **Roaa** (`roaa/`)
 - **Khadija** (`khadija/`)
 - main
+
+## Git Hooks (Husky, lint-staged & commitlint)
+
+- **pre-commit (`lint-staged`):** يعمل تلقائياً قبل كل commit لتشغيل `eslint --fix` و`prettier --write` على الملفات المعدّلة فقط، لضمان تنسيق الكود وجودته قبل حفظه.
+- **commit-msg (`commitlint`):** يتحقق من أن رسالة الـ commit تتبع معيار Conventional Commits (مثل `feat:`, `fix:`, `docs:`, `chore:`)، ويرفض أي رسالة مخالفة.
