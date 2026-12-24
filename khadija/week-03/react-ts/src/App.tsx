@@ -2,6 +2,7 @@ import React, { useReducer, useState } from 'react';
 import Button from './components/Button';
 import Card from './components/Card';
 import List from './components/List';
+import SignupForm from './forms/SignupForm';
 import useFetch from './hooks/useFetch';
 import useLocalStorage from './hooks/useLocalStorage';
 import type { CartAction, CartItem, User } from './types';
@@ -117,6 +118,10 @@ const App = () => {
             المستخدم الحالي: {user.name} ({user.email})
           </p>
         )}
+      </Card>
+
+      <Card title="إنشاء حساب" subtitle="React Hook Form + Zod">
+        <SignupForm />
       </Card>
 
       <Card title="المنتجات" subtitle="قائمة عامة List<Product>">
