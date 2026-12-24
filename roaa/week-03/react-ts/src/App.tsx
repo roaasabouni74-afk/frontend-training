@@ -5,6 +5,7 @@ import { Button } from './components/Button';
 import { Card } from './components/Card';
 import { List } from './components/List';
 import { SignupForm } from './forms/SignupForm';
+import { BookingWizard } from './forms/BookingWizard';
 import type { CartAction, CartItem, CartState, Product, User } from './types';
 
 const PRODUCTS: Product[] = [
@@ -99,6 +100,9 @@ export default function App() {
   return (
     <main className="app">
       <h1>ب-3-3: النماذج والتحقق بـ Zod</h1>
+      <Card title="طلب موعد" subtitle="ب3-4: نموذج متعدد الخطوات">
+  <BookingWizard />
+</Card>
 
       <Card title="إنشاء حساب" subtitle="React Hook Form + Zod">
         <SignupForm />
