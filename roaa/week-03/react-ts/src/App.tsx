@@ -4,7 +4,10 @@ import './App.css';
 import { Button } from './components/Button';
 import { Card } from './components/Card';
 import { List } from './components/List';
+<<<<<<< HEAD
 import { SignupForm } from './forms/SignupForm';
+=======
+>>>>>>> origin/main
 import type { CartAction, CartItem, CartState, Product, User } from './types';
 
 const PRODUCTS: Product[] = [
@@ -19,11 +22,19 @@ function cartReducer(state: CartState, action: CartAction): CartState {
   switch (action.type) {
     case 'ADD_ITEM': {
       const existing = state.items.find(
+<<<<<<< HEAD
   (item: CartItem) => item.product.id === action.payload.id
 );
       if (existing) {
         return {
           items: state.items.map((item: CartItem) =>
+=======
+        (item) => item.product.id === action.payload.id
+      );
+      if (existing) {
+        return {
+          items: state.items.map((item) =>
+>>>>>>> origin/main
             item.product.id === action.payload.id
               ? { ...item, quantity: item.quantity + 1 }
               : item
@@ -37,12 +48,17 @@ function cartReducer(state: CartState, action: CartAction): CartState {
     case 'REMOVE_ITEM':
       return {
         items: state.items.filter(
+<<<<<<< HEAD
           (item: CartItem) => item.product.id !== action.payload.productId
+=======
+          (item) => item.product.id !== action.payload.productId
+>>>>>>> origin/main
         ),
       };
     case 'UPDATE_QUANTITY':
       if (action.payload.quantity <= 0) {
         return {
+<<<<<<< HEAD
          items: state.items.filter(
   (item: CartItem) => item.product.id !== action.payload.productId
 ),
@@ -54,6 +70,19 @@ function cartReducer(state: CartState, action: CartAction): CartState {
     ? { ...item, quantity: action.payload.quantity }
     : item
 ),
+=======
+          items: state.items.filter(
+            (item) => item.product.id !== action.payload.productId
+          ),
+        };
+      }
+      return {
+        items: state.items.map((item) =>
+          item.product.id === action.payload.productId
+            ? { ...item, quantity: action.payload.quantity }
+            : item
+        ),
+>>>>>>> origin/main
       };
     case 'CLEAR_CART':
       return { items: [] };
@@ -92,6 +121,7 @@ export default function App() {
   };
 
   const totalAmount = cart.items.reduce(
+<<<<<<< HEAD
   (sum: number, item: CartItem) => sum + item.product.price * item.quantity,
   0
 );
@@ -103,6 +133,15 @@ export default function App() {
       <Card title="إنشاء حساب" subtitle="React Hook Form + Zod">
         <SignupForm />
       </Card>
+=======
+    (sum, item) => sum + item.product.price * item.quantity,
+    0
+  );
+
+  return (
+    <main className="app">
+      <h1>ب-3-1: أنواع React</h1>
+>>>>>>> origin/main
 
       <Card title="حالة المستخدم" subtitle="useState<User | null>">
         {user ? (
@@ -138,8 +177,13 @@ export default function App() {
       <Card title="المنتجات" subtitle="List<Product>">
         <List<Product>
           items={PRODUCTS}
+<<<<<<< HEAD
           getKey={(product: Product) => product.id}
           renderItem={(product: Product) => (
+=======
+          getKey={(product) => product.id}
+          renderItem={(product) => (
+>>>>>>> origin/main
             <div>
               <span>
                 {product.name} — ${product.price}
@@ -158,9 +202,15 @@ export default function App() {
       <Card title="سلة المشتريات" subtitle="useReducer + List<CartItem>">
         <List<CartItem>
           items={cart.items}
+<<<<<<< HEAD
           getKey={(item: CartItem) => item.product.id}
           emptyMessage="السلة فارغة."
           renderItem={(item: CartItem) => (
+=======
+          getKey={(item) => item.product.id}
+          emptyMessage="السلة فارغة."
+          renderItem={(item) => (
+>>>>>>> origin/main
             <div>
               <span>
                 {item.product.name} × {item.quantity}
