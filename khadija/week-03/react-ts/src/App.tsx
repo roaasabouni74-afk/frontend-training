@@ -3,6 +3,7 @@ import Button from './components/Button';
 import Card from './components/Card';
 import List from './components/List';
 import SignupForm from './forms/SignupForm';
+import BookingWizard from './forms/BookingWizard';
 import useFetch from './hooks/useFetch';
 import useLocalStorage from './hooks/useLocalStorage';
 import type { CartAction, CartItem, User } from './types';
@@ -122,6 +123,10 @@ const App = () => {
 
       <Card title="إنشاء حساب" subtitle="React Hook Form + Zod">
         <SignupForm />
+      </Card>
+
+      <Card title="طلب موعد" subtitle="نموذج متعدد الخطوات (RHF + Zod)">
+        <BookingWizard />
       </Card>
 
       <Card title="المنتجات" subtitle="قائمة عامة List<Product>">
