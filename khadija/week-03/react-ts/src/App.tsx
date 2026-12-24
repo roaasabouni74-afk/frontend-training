@@ -2,6 +2,8 @@ import React, { useReducer, useState } from 'react';
 import Button from './components/Button';
 import Card from './components/Card';
 import List from './components/List';
+import useFetch from './hooks/useFetch';
+import useLocalStorage from './hooks/useLocalStorage';
 import type { CartAction, CartItem, User } from './types';
 
 interface Product {
@@ -9,6 +11,18 @@ interface Product {
   name: string;
   price: number;
 }
+
+interface DummyProduct {
+  id: number;
+  title: string;
+  price: number;
+}
+
+interface ProductsResponse {
+  products: DummyProduct[];
+}
+
+type ViewMode = 'grid' | 'list';
 
 const PRODUCTS: Product[] = [
   { id: 1, name: 'دفتر ملاحظات', price: 12 },
@@ -47,6 +61,14 @@ const App = () => {
   const [nameInput, setNameInput] = useState<string>('');
   const [emailInput, setEmailInput] = useState<string>('');
   const [cart, dispatch] = useReducer(cartReducer, []);
+
+  const [viewMode, setViewMode] = useLocalStorage<ViewMode>('khadija-products-view-mode', 'grid');
+  const {
+    data: catalogData,
+    loading: catalogLoading,
+    error: catalogError,
+    refetch: refetchCatalog,
+  } = useFetch<ProductsResponse>('https://dummyjson.com/products');
 
   const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setNameInput(e.target.value);
@@ -167,6 +189,54 @@ const App = () => {
             <Button variant="primary" onClick={() => dispatch({ type: 'CLEAR_CART' })}>
               تفريغ السلة
             </Button>
+          </div>
+        )}
+      </Card>
+
+      <Card title="كتالوج المنتجات (API)" subtitle="اختبار useFetch وuseLocalStorage">
+        <div className="mb-4 flex items-center gap-2">
+          <Button
+            variant={viewMode === 'grid' ? 'primary' : 'secondary'}
+            onClick={() => setViewMode('grid')}
+          >
+            شبكة (Grid)
+          </Button>
+          <Button
+            variant={viewMode === 'list' ? 'primary' : 'secondary'}
+            onClick={() => setViewMode('list')}
+          >
+            قائمة (List)
+          </Button>
+          <Button variant="secondary" onClick={refetchCatalog}>
+            تحديث
+          </Button>
+        </div>
+
+        {catalogLoading && <p className="text-sm text-slate-600">جاري تحميل المنتجات...</p>}
+
+        {catalogError && (
+          <div className="space-y-2 rounded border border-red-300 bg-red-50 p-3">
+            <p className="text-sm text-red-700">حدث خطأ: {catalogError}</p>
+            <Button variant="secondary" onClick={refetchCatalog}>
+              إعادة المحاولة
+            </Button>
+          </div>
+        )}
+
+        {!catalogLoading &&
+          !catalogError &&
+          (!catalogData || catalogData.products.length === 0) && (
+            <p className="text-sm text-slate-600">لا توجد منتجات حالياً.</p>
+          )}
+
+        {!catalogLoading && !catalogError && catalogData && catalogData.products.length > 0 && (
+          <div className={viewMode === 'grid' ? 'grid grid-cols-2 gap-3' : 'flex flex-col gap-2'}>
+            {catalogData.products.slice(0, 6).map((item) => (
+              <div key={item.id} className="flex items-center justify-between rounded border p-3">
+                <span className="font-medium text-slate-800">{item.title}</span>
+                <span className="text-sm text-slate-600">${item.price}</span>
+              </div>
+            ))}
           </div>
         )}
       </Card>
