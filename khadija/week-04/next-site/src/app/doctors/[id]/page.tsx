@@ -12,8 +12,9 @@ type DoctorDetailsPageProps = {
 
 const DoctorDetailsPage = async ({ params }: DoctorDetailsPageProps) => {
   const { id } = await params;
+  await new Promise((resolve) => setTimeout(resolve, 2000));
   if (id === 'error') {
-    throw new Error('خطأ اصطناعي لاختبار error.tsx');
+    throw new Error('خطأ أثناء جلب بيانات الطبيب');
   }
   const doctor = doctors.find((item) => String(item.id) === id);
   if (!doctor) {
