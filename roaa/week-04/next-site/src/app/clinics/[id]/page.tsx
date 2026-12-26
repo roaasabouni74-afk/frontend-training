@@ -1,8 +1,30 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { fetchClinicDetails } from '@/data/clinics';
+import { fetchClinicDetails, getClinicById } from '@/data/clinics';
 import { FavoriteClinicButton } from '@/components/FavoriteClinicButton';
 import { ClinicTabs } from '@/components/ClinicTabs';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const clinic = getClinicById(id);
+
+  if (!clinic) {
+    return {
+      title: 'عيادة غير موجودة',
+      description: 'العنصر أو العيادة المطلوبة غير متوفرة.',
+    };
+  }
+
+  return {
+    title: clinic.name,
+    description: `${clinic.specialty} — ${clinic.address ?? 'تفاصيل العيادة والمواعيد.'}`,
+  };
+}
 
 export default async function ClinicDetailsPage({
   params,
