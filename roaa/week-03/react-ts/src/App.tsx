@@ -6,7 +6,20 @@ import { Card } from './components/Card';
 import { List } from './components/List';
 import { SignupForm } from './forms/SignupForm';
 import { BookingWizard } from './forms/BookingWizard';
+import { useFetch } from './hooks/useFetch';
+import { useLocalStorage } from './hooks/useLocalStorage';
 import type { CartAction, CartItem, CartState, Product, User } from './types';
+
+interface DummyProduct {
+  id: number;
+  title: string;
+  price: number;
+  category: string;
+}
+
+interface DummyProductsResponse {
+  products: DummyProduct[];
+}
 
 const PRODUCTS: Product[] = [
   { id: 'p-1', name: 'لوحة مفاتيح ميكانيكية', price: 85 },
@@ -69,6 +82,16 @@ export default function App() {
   const [emailInput, setEmailInput] = useState<string>('');
   const [cart, dispatch] = useReducer(cartReducer, initialCartState);
 
+  const { data, loading, error, refetch } = useFetch<DummyProductsResponse>(
+    'https://dummyjson.com/products'
+  );
+  const [viewMode, setViewMode] = useLocalStorage<'grid' | 'list'>(
+    'products_view_mode',
+    'grid'
+  );
+
+  const fetchedProducts = data?.products ?? [];
+
   const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setNameInput(e.target.value);
   };
@@ -99,10 +122,76 @@ export default function App() {
 
   return (
     <main className="app">
-      <h1>ب-3-3: النماذج والتحقق بـ Zod</h1>
+      <h1>ب-3-3: النماذج والخطافات المخصصة</h1>
+
+      <Card
+        title="منتجات من الخادم"
+        subtitle="useFetch + useLocalStorage (شبكة / قائمة)"
+      >
+        <div style={{ display: 'flex', gap: '8px', marginBottom: '12px' }}>
+          <Button
+            variant={viewMode === 'grid' ? 'primary' : 'secondary'}
+            onClick={() => setViewMode('grid')}
+          >
+            شبكة
+          </Button>
+          <Button
+            variant={viewMode === 'list' ? 'primary' : 'secondary'}
+            onClick={() => setViewMode('list')}
+          >
+            قائمة
+          </Button>
+        </div>
+
+        {loading && <p>جاري تحميل المنتجات...</p>}
+
+        {error && (
+          <div>
+            <p style={{ color: '#e11d48' }}>حدث خطأ: {error}</p>
+            <Button variant="primary" onClick={refetch}>
+              إعادة المحاولة
+            </Button>
+          </div>
+        )}
+
+        {!loading && !error && fetchedProducts.length === 0 && (
+          <p>لا توجد منتجات متاحة حالياً.</p>
+        )}
+
+        {!loading && !error && fetchedProducts.length > 0 && (
+          <div
+            style={
+              viewMode === 'grid'
+                ? {
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))',
+                    gap: '10px',
+                  }
+                : { display: 'flex', flexDirection: 'column', gap: '8px' }
+            }
+          >
+            {fetchedProducts.slice(0, 12).map((item) => (
+              <div
+                key={item.id}
+                style={{
+                  border: '1px solid #cbd5e1',
+                  borderRadius: '8px',
+                  padding: '10px',
+                }}
+              >
+                <strong>{item.title}</strong>
+                <div style={{ fontSize: '0.85rem', opacity: 0.8 }}>
+                  {item.category} — ${item.price}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </Card>
+
       <Card title="طلب موعد" subtitle="ب3-4: نموذج متعدد الخطوات">
-  <BookingWizard />
-</Card>
+        <BookingWizard />
+      </Card>
 
       <Card title="إنشاء حساب" subtitle="React Hook Form + Zod">
         <SignupForm />
