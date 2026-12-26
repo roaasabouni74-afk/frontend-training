@@ -95,3 +95,10 @@ export const CLINICS: Clinic[] = [
 export function getClinicById(id: string): Clinic | undefined {
   return CLINICS.find((clinic) => clinic.id === id);
 }
+export async function fetchClinicDetails(id: string): Promise<Clinic | undefined> {
+  await new Promise((resolve) => setTimeout(resolve, 2000));
+  if (id === 'error') {
+    throw new Error('خطأ مقصود أثناء جلب تفاصيل العيادة (id=error).');
+  }
+  return getClinicById(id);
+}

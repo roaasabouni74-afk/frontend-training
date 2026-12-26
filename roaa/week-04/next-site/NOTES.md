@@ -16,3 +16,7 @@
 | `src/app/clinics/[id]/page.tsx` | Server | يقرأ `params` و`generateStaticParams` ويمرّر محتوى الخادم إلى `ClinicTabs`. |
 | `src/components/FavoriteClinicButton.tsx` | Client | يحتاج `onClick` و`useState` و`localStorage`. |
 | `src/components/ClinicTabs.tsx` | Client | يدير التبويب النشط ويعرض محتوى خادم ممرّر كـ props. |
+
+## متى يُعاد عرض الـ `layout` ومتى لا يُعاد؟
+- **لا يُعاد عرضه:** عند التنقل بين المسارات التابعة لنفس التخطيط (مثل التنقل بين `/clinics` و`/clinics/clinic-1` و`/clinics/clinic-2`)، فيبقى الشريط الجانبي للتصفية وحالة التصفح محفوظة دون إعادة تحميل.
+- **يُعاد عرضه:** عند الانتقال إلى شجرة مسارات خارج التخطيط (مثل الخروج من `/clinics` إلى `/about` أو `/contact`) أو عند إعادة تحميل الصفحة بالكامل (`Full Reload`).
