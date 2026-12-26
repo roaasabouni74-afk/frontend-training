@@ -1,10 +1,8 @@
-﻿import Link from 'next/link';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fetchClinicDetails } from '@/data/clinics';
 import { FavoriteClinicButton } from '@/components/FavoriteClinicButton';
 import { ClinicTabs } from '@/components/ClinicTabs';
-
-export const dynamic = 'force-dynamic';
 
 export default async function ClinicDetailsPage({
   params,
