@@ -1,13 +1,13 @@
 ﻿import Link from 'next/link';
 
-const NotFoundPage = () => {
+const NotFound = () => {
   return (
-    <main className="mx-auto max-w-xl space-y-4 p-10 text-center">
-      <h1 className="text-3xl font-bold">الصفحة أو الطبيب غير موجود</h1>
-      <p className="text-slate-600">تعذر العثور على المطلوب.</p>
+    <main className="mx-auto max-w-xl px-4 py-16 text-center">
+      <h1 className="text-3xl font-bold text-white">404 - الصفحة أو الطبيب غير موجود</h1>
+      <p className="mt-3 text-sm text-slate-300">تعذر العثور على المطلوب.</p>
       <Link
         href="/doctors"
-        className="inline-block rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+        className="mt-6 inline-block rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
       >
         العودة إلى قائمة الأطباء
       </Link>
@@ -15,4 +15,4 @@ const NotFoundPage = () => {
   );
 };
 
-export default NotFoundPage;
+export default NotFound;
